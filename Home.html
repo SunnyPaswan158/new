@@ -1,0 +1,3090 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="Home.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #ffffff;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        
+        nav {
+            width: 100%;
+            height: 90px;
+            background-color: #fff;
+            display: flex;
+            padding: 0px 50px;
+            position: fixed;
+            top: 0px;
+            z-index: 1020;
+            unicode-bidi: isolate;
+        }
+        
+        nav .navlist {
+            display: flex;
+            list-style: none;
+            margin-top: 35px;
+            margin-left: 70px;
+            position: relative;
+        }
+        
+        .navlist #li {
+            margin-left: 20px;
+            margin-right: 10px;
+        }
+        
+        nav .navlist a {
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 550;
+            padding: 10px 10px;
+            color: black;
+        }
+        
+        nav .navlist a:hover {
+            color: rgb(12, 180, 12);
+        }
+        
+        nav .droplist {
+            margin-top: 20px;
+            background-color: white;
+            padding: 10px 0px;
+            list-style: none;
+            border-radius: 4px;
+            line-height: 30px;
+            display: none;
+            position: absolute;
+        }
+        
+        .drop:hover .droplist {
+            display: block;
+        }
+        
+        .nav-colorbox {
+            width: 100%;
+            background: linear-gradient(90deg, #035511, #046915, #08ad24, rgb(255, 132, 0));
+            padding-top: 90px;
+            height: 150px;
+        }
+        
+        .nav-colorbox p {
+            color: white;
+            font-weight: 600;
+            text-align: center;
+            padding-top: 18px;
+        }
+        
+        .nav-colorbox p span {
+            font-size: 14px;
+        }
+        
+        nav label img {
+            display: none;
+            margin-top: 30px;
+        }
+        
+        nav input {
+            display: none;
+        }
+        
+        nav div img {
+            margin-right: 100px;
+        }
+        
+        @media (max-width: 1300px) {
+            nav .navlist {
+                display: none;
+            }
+            nav label img {
+                display: block;
+                margin-left: 0px;
+            }
+            .navlist #li:hover {
+                border: 2px solid #08ad24;
+            }
+            nav .navlist {
+                position: fixed;
+                top: 115px;
+                background-color: rgb(235, 235, 235);
+                left: -130%;
+                height: 270px;
+                width: 100%;
+                display: block;
+                text-align: center;
+                transition: all 0.3s ease;
+                line-height: 40px;
+                padding-top: 10px;
+            }
+            nav .droplist {
+                margin-left: 300px;
+                margin-top: -30px;
+            }
+            nav .droplist li a {
+                font-size: 15px;
+            }
+            #check:checked~.navlist {
+                left: -70px;
+            }
+            table tr td {
+                width: 880px;
+                height: 20px;
+            }
+        }
+        
+        .slide-bar {
+            width: 100%;
+            height: 570px;
+            background-image: url(Image/background.png);
+            background-size: 100% 100%;
+            padding: 15px;
+            margin-top: 50px;
+        }
+        
+        .slide-bar .p1 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #08ad24;
+            text-align: center;
+        }
+        
+        .slide-bar .p2 {
+            font-size: 40px;
+            font-weight: 700;
+            text-align: center;
+            color: rgb(37, 37, 37);
+            margin-bottom: 50px;
+        }
+        
+        .slide-bar .card1 {
+            width: 300px;
+            height: 360px;
+            background-color: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0px 0px 10px 3px rgb(122, 122, 122);
+            float: left;
+        }
+        
+        .slide-bar .card2 {
+            width: 300px;
+            height: 360px;
+            background-color: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0px 0px 10px 3px rgb(122, 122, 122);
+            margin-left: 50px;
+            float: left;
+        }
+        
+        .slide-bar .card3 {
+            width: 305px;
+            height: 360px;
+            background-color: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0px 0px 10px 3px rgb(122, 122, 122);
+            margin-left: 50px;
+            float: left;
+        }
+        
+        .slide-bar .card1:hover,
+        .slide-bar .card2:hover,
+        .slide-bar .card3:hover {
+            transform: scale(1.05);
+            transition: all 0.3s ease-in-out;
+        }
+        
+        .card1-p {
+            font-size: 20px;
+            padding: 0px 30px;
+            font-weight: 700;
+            text-align: center;
+            color: rgb(54, 54, 54);
+            margin-top: 10px;
+            margin-bottom: 7px;
+        }
+        
+        .slide-bar .card1-p a {
+            text-decoration: none;
+            color: rgb(54, 54, 54);
+        }
+        
+        .slide-bar .card1-p2 a {
+            text-decoration: none;
+            color: gray;
+        }
+        
+        .card1-p2 {
+            font-weight: 500;
+            color: gray;
+            text-align: center;
+        }
+        
+        .group {
+            width: 1000px;
+            height: 400px;
+            overflow: hidden;
+            margin: auto;
+        }
+        
+        .group-scroll {
+            height: 400px;
+            width: 1100px;
+            overflow: scroll;
+            padding: 20px;
+            animation: slide 20s linear infinite;
+        }
+        
+        @keyframes slide {
+            0% {
+                transform: translateX(1020px);
+            }
+            100% {
+                transform: translateX(-1020px);
+            }
+        }
+        
+        .group-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        
+        @media (max-width: 1300px) {
+            .card1 {
+                width: 300px;
+            }
+            .slide-bar {
+                width: 100%;
+                height: 520px;
+                background-image: url(Image/background.png);
+                background-size: 100% 520px;
+                padding: 15px;
+                margin-top: 50px;
+            }
+            .slide-bar .p2 {
+                font-size: 30px;
+                font-weight: 700;
+                text-align: center;
+                color: rgb(37, 37, 37);
+                margin-bottom: 30px;
+            }
+            .group {
+                width: 90%;
+                height: 420px;
+            }
+            .group-scroll {
+                width: 1100px;
+                height: 390px;
+                margin-left: 10px;
+            }
+            .slide-bar .card1,
+            .slide-bar .card2,
+            .slide-bar .card3 {
+                margin-left: 50px;
+                margin-bottom: 40px;
+                width: 300px;
+            }
+        }
+        
+        .feature {
+            width: 100%;
+            height: 1400px;
+            background-color: rgb(237, 237, 237);
+            margin-top: 30px;
+            padding: 25px 10px;
+        }
+        
+        .feature .p1 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #08ad24;
+            text-align: center;
+        }
+        
+        .feature .p2 {
+            font-size: 50px;
+            font-weight: 700;
+            text-align: center;
+            color: rgb(32, 32, 32);
+            margin-bottom: 50px;
+        }
+        
+        .fcard1 {
+            width: 300px;
+            height: 580px;
+            background-color: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0px 0px 10px 0px rgb(98, 98, 98);
+            float: left;
+            margin-left: 60px;
+            margin-bottom: 60px;
+            box-sizing: border-box;
+        }
+        
+        .fp1 {
+            font-size: 20px;
+            font-weight: 700;
+            padding: 15px 30px 0px 30px;
+        }
+        
+        .fp2 {
+            font-size: 14px;
+            padding: 10px 35px;
+            color: rgb(99, 99, 99);
+        }
+        
+        .fp3 {
+            font-size: 21px;
+            font-weight: 700;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #079a20;
+            padding: 5px 30px 15px 30px;
+        }
+        
+        .fp3 span {
+            color: rgb(142, 142, 142);
+            font-weight: 500;
+            font-size: 17px;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+        
+        .fp4 span {
+            font-size: 14px;
+            font-weight: 600;
+            background-color: orangered;
+            color: white;
+            padding: 3px 7px;
+            border-radius: 15px;
+            margin-left: 30px;
+        }
+        
+        .btn {
+            font-size: 16px;
+            background-color: #08ad24;
+            padding: 15px 60px;
+            border-radius: 25px;
+            border: none;
+            margin: 25px 30px 0px 30px;
+            box-shadow: 0px 1px 4px 0px black;
+            cursor: pointer;
+        }
+        
+        .btn a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+        }
+        
+        .btn:hover {
+            background-color: rgb(218, 218, 5);
+            transform: scale(1.03);
+            transition: all 0.3s ease-in-out;
+        }
+        
+        .fcard1:hover .oil1 {
+            transform: scale(1.08);
+            transition: all 0.3s ease-in-out;
+        }
+        
+        @media (max-width: 850px) {
+            .feature {
+                height: 5270px;
+            }
+            .feature .p2 {
+                font-size: 30px;
+            }
+            .fcard1 {
+                margin-left: 10%;
+            }
+        }
+        
+        @media (min-width: 850px) {
+            .feature {
+                height: 2700px;
+            }
+            .feature .p2 {
+                font-size: 40px;
+            }
+            .fcard1 {
+                margin-left: 60px;
+            }
+        }
+        
+        @media (min-width: 1100px) {
+            .feature {
+                height: 2070px;
+            }
+            .feature .p2 {
+                font-size: 50px;
+            }
+            .fcard1 {
+                margin-left: 60px;
+            }
+        }
+        
+        @media (min-width: 1465px) {
+            .feature {
+                height: 1420px;
+            }
+            .feature .p2 {
+                font-size: 50px;
+            }
+            .fcard1 {
+                margin-left: 60px;
+            }
+        }
+        
+        .btn-box {
+            width: 100%;
+            height: 100px;
+            background-color: rgb(237, 237, 237);
+        }
+        
+        .view-button {
+            width: 320px;
+            height: 40px;
+            margin: auto;
+        }
+        
+        .btn2 {
+            font-size: 16px;
+            background-color: #e1de09;
+            padding: 20px 70px;
+            border-radius: 30px;
+            border: none;
+            box-shadow: 0px 1px 4px 0px black;
+            cursor: pointer;
+            margin-top: 0px;
+        }
+        
+        .btn2 a {
+            font-weight: 700;
+            text-decoration: none;
+            color: #fff;
+        }
+        
+        .btn2:hover {
+            transform: scale(1.05);
+            transition: all 0.3s ease-in-out;
+        }
+        
+        .line {
+            width: 100%;
+            height: 3px;
+            background-color: #08ad24;
+            margin: 30px 0px;
+        }
+        
+        .premium {
+            width: 100%;
+            height: 810px;
+            background-color: rgb(237, 237, 237);
+            margin-top: 30px;
+            padding: 25px 10px;
+        }
+        
+        .premium .p1 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #08ad24;
+            text-align: center;
+        }
+        
+        .premium .p2 {
+            font-size: 50px;
+            font-weight: 700;
+            text-align: center;
+            color: rgb(32, 32, 32);
+            margin-bottom: 50px;
+        }
+        
+        .pcard1 {
+            width: 300px;
+            height: 580px;
+            background-color: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0px 0px 10px 0px rgb(98, 98, 98);
+            float: left;
+            margin-left: 60px;
+            margin-bottom: 60px;
+        }
+        
+        .pp1 {
+            font-size: 20px;
+            font-weight: 700;
+            padding: 15px 30px 0px 30px;
+        }
+        
+        .pp2 {
+            font-size: 14px;
+            padding: 10px 35px;
+            color: rgb(99, 99, 99);
+        }
+        
+        .pp3 {
+            font-size: 21px;
+            font-weight: 700;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #079a20;
+            padding: 5px 30px 15px 30px;
+        }
+        
+        .pp3 span {
+            color: rgb(142, 142, 142);
+            font-weight: 500;
+            font-size: 17px;
+            text-decoration: line-through;
+            margin-left: 10px;
+        }
+        
+        .pp4 span {
+            font-size: 14px;
+            font-weight: 600;
+            background-color: orangered;
+            color: white;
+            padding: 3px 7px;
+            border-radius: 15px;
+            margin-left: 30px;
+        }
+        
+        .pbtn {
+            font-size: 16px;
+            background-color: #08ad24;
+            padding: 15px 60px;
+            border-radius: 25px;
+            border: none;
+            margin: 25px 30px 0px 30px;
+            box-shadow: 0px 1px 4px 0px black;
+            cursor: pointer;
+        }
+        
+        .pbtn a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+        }
+        
+        .pbtn:hover {
+            background-color: rgb(218, 218, 5);
+            transform: scale(1.03);
+            transition: all 0.3s ease-in-out;
+        }
+        
+        .pcard1:hover .poil1 {
+            transform: scale(1.08);
+            transition: all 0.3s ease-in-out;
+        }
+        
+        @media (max-width: 850px) {
+            .premium {
+                height: 2070px;
+            }
+            .premium .p2 {
+                font-size: 30px;
+            }
+            .pcard1 {
+                margin-left: 15%;
+            }
+        }
+        
+        @media (min-width: 850px) {
+            .premium {
+                height: 1410px;
+            }
+            .premium .p2 {
+                font-size: 40px;
+            }
+            .pcard1 {
+                margin-left: 60px;
+            }
+        }
+        
+        @media (min-width: 1100px) {
+            .premium {
+                height: 780px;
+            }
+            .premium .p2 {
+                font-size: 50px;
+            }
+            .pcard1 {
+                margin-left: 60px;
+            }
+        }
+        
+        .test {
+            width: 100%;
+            height: 600px;
+            background-color: rgb(237, 237, 237);
+            margin-top: 30px;
+            padding: 25px 10px;
+        }
+        
+        .test .p1 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #08ad24;
+            text-align: center;
+        }
+        
+        .test .p2 {
+            font-size: 50px;
+            font-weight: 700;
+            text-align: center;
+            color: rgb(32, 32, 32);
+            margin-bottom: 60px;
+        }
+        
+        .test .card-container {
+            width: 90%;
+            height: 400px;
+            margin: auto;
+        }
+        
+        .tcard1 {
+            width: 400px;
+            height: 370px;
+            background-color: #bab9b9;
+            float: left;
+            margin-left: 35px;
+            border-radius: 20px;
+            box-shadow: 0px 0px 10px 1px rgb(95, 95, 95);
+            padding: 30px 35px;
+        }
+        
+        .tcard1 .tp1 {
+            font-size: 17px;
+            padding: 20px;
+            background-color: rgb(246, 242, 242);
+            border-radius: 10px;
+            font-weight: normal;
+            color: black;
+        }
+        
+        .timage {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #079a20;
+            margin-top: 35px;
+            float: left;
+            margin-right: 10px;
+        }
+        
+        .timage img {
+            width: 100px;
+        }
+        
+        .img-contant {
+            width: 200px;
+            height: 170px;
+            margin-left: 50px;
+        }
+        
+        .img-name {
+            font-size: 20px;
+            font-weight: 500;
+            width: 100%;
+            height: 30px;
+            margin-top: 235px;
+            color: rgb(39, 39, 39);
+            margin-left: 10px;
+        }
+        
+        .img-name2 {
+            margin-left: 10px;
+        }
+        
+        .tcard1:hover {
+            transform: scale(1.05);
+            transition: all 0.3s ease-in-out;
+        }
+        
+        @media (max-width: 450px) {
+            .test {
+                width: 100%;
+                height: 1480px;
+            }
+            .test .p2 {
+                font-size: 35px;
+            }
+            .tcard1 {
+                margin-left: 0px;
+                width: 330px;
+                margin-bottom: 50px;
+            }
+        }
+        
+        @media (min-width: 450px) {
+            .test {
+                width: 100%;
+                height: 1460px;
+            }
+            .test .p2 {
+                font-size: 35px;
+            }
+            .tcard1 {
+                margin-left: 0px;
+                width: 365px;
+                margin-bottom: 50px;
+                margin-left: 30px;
+            }
+        }
+        
+        @media (min-width: 895px) {
+            .test {
+                width: 100%;
+                height: 1450px;
+            }
+            .test .p2 {
+                font-size: 40px;
+            }
+            .tcard1 {
+                margin-left: 0px;
+                width: 365px;
+                margin-bottom: 50px;
+                margin-left: 50px;
+            }
+        }
+        
+        @media (min-width: 940px) {
+            .test {
+                width: 100%;
+                height: 1010px;
+            }
+            .test .p2 {
+                font-size: 50px;
+            }
+            .tcard1 {
+                margin-left: 0px;
+                width: 365px;
+                margin-bottom: 50px;
+                margin-left: 50px;
+            }
+        }
+        
+        @media (min-width: 1470px) {
+            .test {
+                width: 100%;
+                height: 600px;
+            }
+            .test .p2 {
+                font-size: 50px;
+            }
+            .tcard1 {
+                margin-left: 0px;
+                width: 365px;
+                margin-bottom: 50px;
+                margin-left: 70px;
+            }
+        }
+        
+        .sale {
+            width: 100%;
+            height: 820px;
+            background-color: rgb(216, 216, 216);
+            padding-top: 30px;
+        }
+        
+        .sale-box {
+            width: 85%;
+            height: 700px;
+            background-color: rgba(255, 68, 0, 0.777);
+            margin: auto;
+            border-radius: 20px;
+        }
+        
+        .sale-box .sp1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            padding: 20px 35px 5px 35px;
+        }
+        
+        .sale-box .sp2 {
+            font-size: 17px;
+            color: #f4f3f3;
+            padding: 5px 0px 30px 22px;
+        }
+        
+        .scard-box {
+            width: 85%;
+            height: 350px;
+            margin: auto;
+        }
+        
+        .scard {
+            width: 250px;
+            height: 350px;
+            background-color: rgba(167, 167, 167, 0.248);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0px 0px 7px 1px rgb(107, 107, 107);
+            border: 1px solid white;
+            float: left;
+            margin-left: 20px;
+        }
+        
+        .scard:hover {
+            transform: scale(1.02);
+            transition: all 0.3s ease-in-out;
+        }
+        
+        .simage-box {
+            width: 210px;
+            height: 210px;
+            background-color: #fff;
+            background-image: url(Image/Oil1.jpg);
+            background-size: 100%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px 1px rgb(107, 107, 107);
+            overflow: hidden;
+        }
+        
+        .simage-box2 {
+            width: 210px;
+            height: 210px;
+            background-color: #fff;
+            background-image: url(Image/Oil3.png);
+            background-size: 100%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px 1px rgb(107, 107, 107);
+            overflow: hidden;
+        }
+        
+        .simage-box3 {
+            width: 210px;
+            height: 210px;
+            background-color: #fff;
+            background-image: url(Image/Oil6.png);
+            background-size: 100%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px 1px rgb(107, 107, 107);
+            overflow: hidden;
+        }
+        
+        .simage-box4 {
+            width: 210px;
+            height: 210px;
+            background-color: #fff;
+            background-image: url(Image/Oil4.jpg);
+            background-size: 100%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px 1px rgb(107, 107, 107);
+            overflow: hidden;
+        }
+        
+        .imgp {
+            color: #fff;
+            padding: 5px 7px;
+            background-color: rgb(255, 42, 0);
+            margin-left: 140px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 5px;
+        }
+        
+        .scp1 {
+            color: #fff;
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .scp2 {
+            font-size: 13px;
+            color: #e9e8e8;
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .scp3 {
+            color: #fffb00;
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        .scp3 span {
+            text-decoration: line-through;
+            color: #e9e8e8;
+            font-size: 18px;
+            font-weight: 400;
+        }
+        
+        .timer-box {
+            width: 95%;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            margin: auto;
+            margin-top: 20px;
+        }
+        
+        .tbp {
+            color: #fff;
+            font-weight: 700;
+            font-size: 17px;
+            padding: 15px 25px;
+            float: left;
+            margin-right: 71%;
+        }
+        
+        .timer {
+            width: 190px;
+            height: 50px;
+            display: flex;
+            gap: 10px;
+            float: left;
+            margin-top: 13px;
+        }
+        
+        .same-t {
+            width: 40px;
+            height: 35px;
+            background-color: #ffffff;
+            text-align: center;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 700;
+            color: black;
+            padding-top: 5px;
+        }
+        
+        .stock {
+            width: 95%;
+            height: 40px;
+            border-radius: 10px;
+            margin: auto;
+            background-color: rgba(185, 185, 185, 0.248);
+            margin-top: 20px;
+            border: 1px solid #fff;
+            padding: 0px 25px;
+            line-height: 38px;
+            margin-bottom: 25px;
+        }
+        
+        .stp {
+            font-weight: 600;
+            color: rgb(235, 235, 235);
+        }
+        
+        .sale-box a {
+            text-decoration: none;
+            color: rgb(255, 42, 0);
+            background-color: #fff;
+            padding: 10px 25px 13px 25px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 25px;
+            box-shadow: 0px 2px 7px 2px rgb(79, 79, 79);
+            margin-left: 30px;
+            float: left;
+        }
+        
+        .sale-box a:hover {
+            transform: scale(1.04);
+            transition: all 0.3s ease-in-out;
+        }
+        
+        .bought {
+            color: rgb(232, 232, 232);
+            font-size: 15px;
+            margin-left: 30px;
+            float: left;
+        }
+        
+        .bhp1 {
+            color: rgb(41, 41, 41);
+            font-size: 15px;
+            text-align: center;
+            margin-top: 35px;
+            font-weight: 600;
+        }
+        
+        .span1 {
+            margin-left: 15px;
+            margin-right: 15px;
+        }
+        
+        @media (min-width: 300px) {
+            .scard {
+                margin-bottom: 30px;
+                margin-left: 10%;
+            }
+            .sale {
+                height: 2050px;
+            }
+            .sale-box {
+                height: 1950px;
+            }
+            .sale-box .sp1 {
+                text-align: center;
+                padding: 20px 20px 0px 20px;
+            }
+            .sale-box .sp2 {
+                text-align: center;
+                padding: 20px;
+            }
+            .scard-box {
+                height: 1500px;
+            }
+            .timer-box {
+                height: 100px;
+                display: block;
+            }
+            .tbp {
+                width: 100%;
+                text-align: center;
+            }
+            .timer {
+                width: 200px;
+                margin: 0;
+                margin-left: 20%;
+            }
+            .stp {
+                text-align: center;
+            }
+            .sale-box a {
+                float: none;
+                margin-top: 10px;
+                padding: 10px 50px 15px 50px;
+                margin-left: 25%;
+            }
+            .bought {
+                margin-top: 20px;
+                padding: 30px 0px;
+                margin: 0;
+                width: 100%;
+                text-align: center;
+            }
+            .bhp1 {
+                font-size: 13px;
+                padding: 7px;
+                margin-top: 20px;
+            }
+        }
+        
+        @media (min-width: 600px) {
+            .scard {
+                margin-bottom: 30px;
+                margin-left: 15%;
+            }
+            .scard-box {
+                width: 85%;
+            }
+            .sale-box a {
+                float: none;
+                margin-top: 10px;
+                padding: 10px 50px 15px 50px;
+                margin-left: 33%;
+            }
+            .timer {
+                margin-left: 30%;
+            }
+        }
+        
+        @media (min-width: 700px) {
+            .scard {
+                margin-bottom: 30px;
+                margin-left: 4%;
+            }
+            .scard-box {
+                width: 95%;
+                height: 750px;
+            }
+            .sale-box a {
+                margin-left: 35%;
+            }
+            .sale-box {
+                height: 1160px;
+            }
+            .sale {
+                height: 1260px;
+            }
+            .timer {
+                margin-left: 35%;
+            }
+        }
+        
+        @media (min-width: 800px) {
+            .timer {
+                margin-left: 36%;
+            }
+        }
+        
+        @media (min-width: 900px) {
+            .timer {
+                margin-left: 40%;
+            }
+        }
+        
+        @media (min-width: 1475px) {
+            .sale {
+                height: 820px;
+            }
+            .sale-box {
+                height: 700px;
+            }
+            .sale-box .sp1 {
+                font-size: 24px;
+                text-align: left;
+                padding: 20px 35px 5px 35px;
+            }
+            .sale-box .sp2 {
+                font-size: 17px;
+                padding: 5px 0px 30px 23px;
+                text-align: left;
+            }
+            .scard-box {
+                height: 350px;
+            }
+            .timer-box {
+                height: 60px;
+            }
+            .tbp {
+                float: left;
+                text-align: left;
+                padding: 8px 25px;
+                width: 14%;
+                margin-right: 69%;
+            }
+            .timer {
+                height: 50px;
+                float: left;
+                margin: 0;
+            }
+            .stp {
+                text-align: left;
+            }
+            .sale-box a {
+                float: left;
+                margin: 0;
+                margin-left: 30px;
+            }
+            .bought {
+                margin: 0;
+                text-align: left;
+                width: 200px;
+                padding: 13px;
+                margin-left: 10px;
+            }
+            .bhp1 {
+                font-size: 15px;
+            }
+        }
+        
+        .process {
+            width: 100%;
+            height: 2350px;
+            background-color: #d8ffff;
+            padding-top: 80px;
+            padding: 50px;
+        }
+        
+        .prp1 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #08ad24;
+            text-align: center;
+        }
+        
+        .prp2 {
+            font-size: 45px;
+            font-weight: 700;
+            text-align: center;
+            color: rgb(32, 32, 32);
+            margin-bottom: 10px;
+        }
+        
+        .prp3 {
+            width: 40%;
+            text-align: center;
+            font-size: 20px;
+            margin: auto;
+        }
+        
+        .process table {
+            margin-left: 300px;
+            margin-top: 50px;
+        }
+        
+        .process table tr td {
+            height: 350px;
+        }
+        
+        .sametd {
+            width: 270px;
+        }
+        
+        .srnum1 {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(40deg, rgb(8, 126, 42), rgb(99, 227, 122));
+            border-radius: 50%;
+            text-align: center;
+            font-size: 25px;
+            color: #fff;
+            padding-top: 25px;
+            font-weight: 700;
+            margin-left: 100px;
+        }
+        
+        .pline {
+            width: 5px;
+            height: 2020px;
+            background-color: #079a20;
+            margin-left: 200px;
+            border-radius: 5px;
+        }
+        
+        .pcontant {
+            width: 530px;
+            height: 250px;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 0px 10px 1px gray;
+        }
+        
+        .pcp1 {
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 7px;
+            color: #232323;
+        }
+        
+        .pcp2 {
+            font-size: 17px;
+            color: #08ad24;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        
+        .pcp3 {
+            font-size: 18px;
+            color: #7b7b7b;
+        }
+        
+        .pcontant:hover {
+            transform: translateY(-7px);
+            transition: all 0.3s ease-in-out;
+        }
+        
+        .p-boxes {
+            width: 80%;
+            height: 100px;
+            background-color: #079a20;
+            margin: auto;
+        }
+        
+        @media (max-width: 700px) {
+            .process {
+                height: 3320px;
+            }
+            .prp2 {
+                font-size: 35px;
+                padding-top: 10px;
+            }
+            .prp3 {
+                width: 90%;
+            }
+            .process table {
+                margin: 0;
+                width: 100%;
+                margin: auto;
+            }
+            .sametd {
+                margin: 0;
+            }
+            .pline {
+                margin: 0;
+                height: 2870px;
+            }
+            .srnum1 {
+                margin: 0;
+                width: 60px;
+                height: 60px;
+                padding: 12px;
+            }
+            .pcontant {
+                width: 100%;
+                height: 410px;
+            }
+            .process table tr td {
+                height: 500px;
+            }
+            .pcp1 {
+                font-size: 20px;
+            }
+            .pcp2 {
+                font-size: 15px;
+            }
+            .pcp3 {
+                font-size: 16px;
+            }
+        }
+        
+        @media (min-width: 700px) {
+            .process {
+                height: 2400px;
+            }
+            .prp2 {
+                font-size: 40px;
+                padding-top: 10px;
+            }
+            .prp3 {
+                width: 630px;
+            }
+            .process table {
+                margin: 0;
+                width: 90%;
+                margin: auto;
+                margin-top: 30px;
+            }
+            .sametd {
+                margin: 0;
+            }
+            .pline {
+                margin: 0;
+                height: 2050px;
+            }
+            .srnum1 {
+                margin: 0;
+                width: 80px;
+                height: 80px;
+                padding: 20px;
+            }
+            .pcontant {
+                width: 100%;
+                height: 290px;
+            }
+            .process table tr td {
+                height: 350px;
+            }
+            .pcp1 {
+                font-size: 25px;
+            }
+            .pcp2 {
+                font-size: 17px;
+            }
+            .pcp3 {
+                font-size: 18px;
+            }
+        }
+        
+        @media (min-width: 1000px) {
+            .process table {
+                margin-top: 50px;
+            }
+            .process table tr td {
+                height: 320px;
+            }
+            .sametd {
+                width: 270px;
+                padding-left: 100px;
+            }
+            .pcontant {
+                height: 250px;
+            }
+            .pline {
+                height: 1870px;
+            }
+            .process {
+                height: 2270px;
+            }
+        }
+        
+        .boxes-cont {
+            width: 100%;
+            height: 140px;
+            background-color: #d8ffff;
+        }
+        
+        .boxes {
+            width: 80%;
+            height: 100px;
+            margin: auto;
+        }
+        
+        .b-box1 {
+            width: 165px;
+            height: 45px;
+            border-radius: 30px;
+            background-color: #fff;
+            box-shadow: 0px 2px 7px 1px gray;
+            overflow: hidden;
+            float: left;
+        }
+        
+        .same-img {
+            width: 25px;
+            margin-top: 8px;
+            margin-left: 10px;
+        }
+        
+        .same-span {
+            font-weight: 700;
+            margin-left: 5px;
+            color: #3f3f3f;
+        }
+        
+        .b-box2 {
+            width: 215px;
+            height: 45px;
+            background-color: #fff;
+            border-radius: 30px;
+            box-shadow: 0px 2px 7px 1px gray;
+            overflow: hidden;
+            float: left;
+            margin-left: 20px;
+        }
+        
+        .b-box3 {
+            width: 165px;
+            height: 45px;
+            background-color: #fff;
+            border-radius: 30px;
+            box-shadow: 0px 2px 7px 1px gray;
+            overflow: hidden;
+            float: left;
+            margin-left: 20px;
+        }
+        
+        .b-box4 {
+            width: 150px;
+            height: 45px;
+            background-color: #fff;
+            border-radius: 30px;
+            box-shadow: 0px 2px 7px 1px gray;
+            overflow: hidden;
+            float: left;
+            margin-left: 20px;
+        }
+        
+        .b-box5 {
+            width: 170px;
+            height: 45px;
+            background-color: #fff;
+            border-radius: 30px;
+            box-shadow: 0px 2px 7px 1px gray;
+            overflow: hidden;
+            float: left;
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .b-box6 {
+            width: 200px;
+            height: 45px;
+            background-color: #fff;
+            border-radius: 30px;
+            box-shadow: 0px 2px 7px 1px gray;
+            overflow: hidden;
+            float: left;
+            margin-left: 20px;
+        }
+        
+        .b-box1:hover,
+        .b-box2:hover,
+        .b-box3:hover,
+        .b-box4:hover,
+        .b-box5:hover,
+        .b-box6:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease-out;
+        }
+        
+        .td1 {
+            width: 40px;
+        }
+        
+        .td2 {
+            width: 150px;
+        }
+        
+        @media (max-width: 600px) {
+            .boxes {
+                width: 90%;
+            }
+            .same-span {
+                font-size: 14px;
+                margin-left: 0px;
+            }
+            .b-box1 {
+                width: 150px;
+                margin-bottom: 20px;
+            }
+            .b-box2 {
+                width: 190px;
+                margin-bottom: 20px;
+            }
+            .b-box3 {
+                margin-bottom: 20px;
+            }
+            .b-box4 {
+                margin-bottom: 20px;
+            }
+            .b-box5 {
+                width: 150px;
+            }
+            .b-box6 {
+                width: 170px;
+            }
+            .boxes-cont {
+                height: 310px;
+            }
+        }
+        
+        @media (min-width: 600px) {
+            .boxes {
+                width: 95%;
+            }
+            .same-span {
+                font-size: 14px;
+                margin-left: 0px;
+            }
+            .b-box1 {
+                width: 150px;
+                margin-bottom: 20px;
+            }
+            .b-box2 {
+                width: 190px;
+                margin-bottom: 20px;
+            }
+            .b-box3 {
+                margin-bottom: 20px;
+            }
+            .b-box4 {
+                margin-bottom: 20px;
+            }
+            .b-box5 {
+                width: 160px;
+                margin-bottom: 20px;
+            }
+            .b-box6 {
+                width: 190px;
+            }
+            .boxes-cont {
+                height: 200px;
+            }
+        }
+        
+        @media (min-width: 1000px) {
+            .boxes {
+                width: 80%;
+            }
+            .same-span {
+                font-size: 14px;
+                margin-left: 0px;
+            }
+            .b-box1 {
+                width: 150px;
+                margin-bottom: 20px;
+                margin-left: 40px;
+            }
+            .b-box2 {
+                width: 190px;
+                margin-bottom: 20px;
+            }
+            .b-box3 {
+                margin-bottom: 20px;
+            }
+            .b-box4 {
+                margin-bottom: 20px;
+            }
+            .b-box5 {
+                width: 160px;
+                margin-bottom: 20px;
+            }
+            .b-box6 {
+                width: 190px;
+            }
+            .boxes-cont {
+                height: 250px;
+            }
+        }
+        
+        @media (min-width: 1400px) {
+            .boxes-cont {
+                height: 150px;
+            }
+        }
+        
+        .deatils-box {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(60deg, black, rgb(53, 53, 59), rgb(0, 0, 0), rgb(53, 53, 59), black);
+            padding-left: 10px;
+        }
+        
+        .happy {
+            width: 170px;
+            height: 110px;
+            padding: 10px;
+            float: left;
+            margin-left: 160px;
+            margin-top: 30px;
+        }
+        
+        .happy img {
+            width: 30px;
+            margin-left: 55px;
+        }
+        
+        .hp1 {
+            font-size: 45px;
+            font-weight: 700;
+            color: #fff;
+            text-align: center;
+        }
+        
+        .hp2 {
+            color: #fff;
+            text-align: center;
+            font-size: 17px;
+        }
+        
+        .happy:hover {
+            transform: translateY(-7px);
+            transition: all 0.3s ease-in-out;
+        }
+        
+        @media (max-width: 405px) {
+            .happy {
+                margin-left: 7%;
+            }
+            .deatils-box {
+                height: 620px;
+            }
+        }
+        
+        @media (min-width: 405px) {
+            .happy {
+                margin-left: 7%;
+            }
+            .deatils-box {
+                height: 380px;
+            }
+        }
+        
+        @media (min-width: 500px) {
+            .happy {
+                margin-left: 10%;
+            }
+            .deatils-box {
+                height: 380px;
+            }
+        }
+        
+        @media (min-width: 560px) {
+            .happy {
+                margin-left: 15%;
+            }
+            .deatils-box {
+                height: 380px;
+            }
+        }
+        
+        @media (min-width: 650px) {
+            .happy {
+                margin-left: 17%;
+            }
+            .deatils-box {
+                height: 380px;
+            }
+        }
+        
+        @media (min-width: 750px) {
+            .happy {
+                margin-left: 20%;
+            }
+            .deatils-box {
+                height: 380px;
+            }
+        }
+        
+        @media (min-width: 1150px) {
+            .happy {
+                margin-left: 100px;
+            }
+            .deatils-box {
+                height: 200px;
+            }
+        }
+        
+        @media (min-width: 1350px) {
+            .happy {
+                margin-left: 160px;
+            }
+            .deatils-box {
+                height: 200px;
+            }
+        }
+        
+        .shipping-box {
+            width: 100%;
+            height: 335px;
+            background-color: #d8ffff;
+            padding-left: 60px;
+        }
+        
+        .shipping {
+            width: 300px;
+            height: 250px;
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0px 0px 5px 1px rgb(114, 114, 114);
+            float: left;
+            margin-left: 40px;
+            margin-top: 45px;
+        }
+        
+        .shipping img {
+            width: 50px;
+            margin-left: 12px;
+            margin-top: 10px;
+        }
+        
+        .shcard {
+            width: 80px;
+            height: 80px;
+            background-color: #e1de09;
+            border-radius: 10px;
+            margin: auto;
+            border: 4px solid #cbc709;
+        }
+        
+        .shcard2 {
+            width: 80px;
+            height: 80px;
+            background-color: #ffab0e;
+            border-radius: 10px;
+            margin: auto;
+            border: 4px solid #e79a16;
+        }
+        
+        .shcard3 {
+            width: 80px;
+            height: 80px;
+            background-color: #ff5a13;
+            border-radius: 10px;
+            margin: auto;
+            border: 4px solid #e2510d;
+        }
+        
+        .shcard4 {
+            width: 80px;
+            height: 80px;
+            background-color: #9de109;
+            border-radius: 10px;
+            margin: auto;
+            border: 4px solid #43cb09;
+        }
+        
+        .shp1 {
+            font-size: 27px;
+            font-weight: 700;
+            text-align: center;
+            padding-top: 15px;
+        }
+        
+        .shp2 {
+            font-size: 18px;
+            text-align: center;
+            padding-top: 15px;
+        }
+        
+        .shcard:hover,
+        .shcard2:hover,
+        .shcard3:hover,
+        .shcard4:hover {
+            transform: rotate(10deg) scale(1.05);
+            transition: all 0.3s ease-in-out;
+            border-color: rgb(255, 255, 0);
+        }
+        
+        .shipping:hover {
+            transform: translateY(-7px);
+            transition: all 0.3s ease-in-out;
+        }
+        
+        @media (max-width: 712px) {
+            .shipping-box {
+                height: 1250px;
+                padding-left: 30px;
+            }
+        }
+        
+        @media (min-width: 712px) {
+            .shipping-box {
+                height: 1200px;
+                padding-left: 40px;
+            }
+        }
+        
+        @media (min-width: 720px) {
+            .shipping-box {
+                height: 700px;
+                padding-left: 40px;
+            }
+        }
+        
+        @media (min-width: 1405px) {
+            .shipping-box {
+                height: 335px;
+                padding-left: 60px;
+            }
+        }
+        
+        .diff {
+            width: 100%;
+            height: 850px;
+            background: linear-gradient(45deg, #228049, #1b703e, #42cc7b);
+            padding-top: 70px;
+        }
+        
+        .circle {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background-color: #eeea0b;
+            margin: auto;
+            border: 5px solid #fffc5a;
+            box-shadow: 0px 4px 10px 2px rgb(51, 50, 50);
+            animation: updown 3s linear infinite;
+            transition: all 0.3s ease-in-out;
+        }
+        
+        @keyframes updown {
+            0% {
+                transform: translateY(-10px);
+            }
+            50% {
+                transform: translateY(10px);
+            }
+            100% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .circle img {
+            width: 55px;
+            margin-left: 9px;
+            margin-top: 8px;
+        }
+        
+        .diff h1 {
+            font-size: 45px;
+            text-align: center;
+            color: #ffffff;
+            padding-top: 30px;
+        }
+        
+        .card-container {
+            width: 450px;
+            height: 100px;
+            margin: auto;
+            margin-top: 20px;
+        }
+        
+        .diff-card {
+            width: 70px;
+            height: 70px;
+            background-color: #196c3b;
+            border-radius: 10px;
+            float: left;
+            margin-top: 10px;
+            border: 2px solid #cccccc;
+            margin-left: 60px;
+        }
+        
+        .diff-card:hover {
+            transform: rotate(10deg) scale(1.05);
+            transition: all 0.3s ease-in-out;
+        }
+        
+        .diff-card img {
+            width: 35px;
+            margin-top: 13px;
+            margin-left: 15px;
+        }
+        
+        .card-container p {
+            float: left;
+            color: #fff;
+            font-weight: 700;
+            font-size: 17px;
+            margin-top: 30px;
+        }
+        
+        .cp1 {
+            margin-left: 60px;
+        }
+        
+        .cp2 {
+            margin-left: 45px;
+            margin-right: 35px;
+        }
+        
+        @media (min-width:350px) {
+            .card-container {
+                padding: 0;
+                width: 100%;
+            }
+            .diff-card {
+                margin-left: 12%;
+            }
+            .cp1 {
+                margin-left: 12%;
+            }
+            .cp2 {
+                margin-left: 8%;
+                margin-right: 7%;
+            }
+            .diff h1 {
+                font-size: 35px;
+            }
+        }
+        
+        @media (min-width: 500px) {
+            .card-container {
+                padding: 0;
+            }
+            .diff-card {
+                margin-left: 15%;
+            }
+            .cp1 {
+                margin-left: 15%;
+            }
+            .cp2 {
+                margin-left: 13%;
+                margin-right: 9%;
+            }
+            .diff h1 {
+                font-size: 40px;
+                margin-bottom: 30px;
+            }
+        }
+        
+        @media (min-width: 600px) {
+            .card-container {
+                padding: 0;
+                width: 450px;
+            }
+            .diff-card {
+                margin-left: 60px;
+            }
+            .cp1 {
+                margin-left: 60px;
+            }
+            .cp2 {
+                margin-left: 45px;
+                margin-right: 35px;
+            }
+            .diff h1 {
+                font-size: 40px;
+                margin-bottom: 30px;
+            }
+        }
+        
+        .diff-prgh {
+            width: 650px;
+            height: 100px;
+            margin: auto;
+        }
+        
+        .prgh-p {
+            font-size: 20px;
+            text-align: center;
+            color: #fff;
+        }
+        
+        @media (min-width:300px) {
+            .diff-prgh {
+                width: 90%;
+            }
+        }
+        
+        @media (min-width:670px) {
+            .diff-prgh {
+                width: 650px;
+            }
+        }
+        
+        .diff-btnbox {
+            width: 100%;
+            height: 80px;
+            margin-top: 20px;
+        }
+        
+        .d-btn-box {
+            width: 250px;
+            height: 100px;
+            margin: auto;
+        }
+        
+        .d-btn-box a {
+            text-decoration: none;
+        }
+        
+        .d-btn-box a table tr .btn-td1 {
+            width: 0;
+            padding: 16px 0px 15px 40px;
+        }
+        
+        .d-btn-box a table tr .btn-td0 {
+            width: 160px;
+            padding: 16px 40px 15px 5px;
+        }
+        
+        .d-btn-box .btn-td0 p {
+            color: #fff;
+            font-size: 21px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .db-box {
+            background: linear-gradient(135deg, rgb(255, 255, 0), rgb(188, 195, 12));
+            width: 248px;
+            height: 81px;
+            border: 4px solid #8f8d25;
+            border-radius: 40px;
+            box-shadow: 0px 4px 15px 2px rgb(47, 46, 46);
+        }
+        
+        .db-box:hover {
+            transform: scale(1.08);
+            transition: all 0.3s ease;
+        }
+        
+        .diff-cardsbox {
+            width: 60%;
+            height: 100px;
+            margin: auto;
+            margin-top: 50px;
+            padding-left: 2%;
+        }
+        
+        .dc-card1 {
+            width: 185px;
+            height: 47px;
+            background-color: rgba(167, 242, 167, 0.481);
+            padding: 2px 20px 10px 20px;
+            border-radius: 30px;
+            border: 2px solid #fff;
+            float: left;
+            margin-bottom: 30px;
+        }
+        
+        .dc-card1 span {
+            font-size: 18px;
+            color: #fff;
+            margin-left: 4px;
+        }
+        
+        .dc-card1 img {
+            margin-top: 5px;
+        }
+        
+        .dc-card2 {
+            width: 210px;
+            height: 47px;
+            background-color: rgba(167, 242, 167, 0.481);
+            padding: 2px 20px 10px 20px;
+            border-radius: 30px;
+            border: 2px solid #fff;
+            float: left;
+            margin-left: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .dc-card2 span {
+            font-size: 18px;
+            color: #fff;
+            margin-left: 4px;
+        }
+        
+        .dc-card2 img {
+            margin-top: 7px;
+        }
+        
+        .dc-card3 {
+            width: 180px;
+            height: 47px;
+            background-color: rgba(167, 242, 167, 0.481);
+            padding: 2px 20px 10px 20px;
+            border-radius: 30px;
+            border: 2px solid #fff;
+            float: left;
+            margin-left: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .dc-card3 span {
+            font-size: 18px;
+            color: #fff;
+            margin-left: 4px;
+        }
+        
+        .dc-card3 img {
+            margin-top: 7px;
+        }
+        
+        .dc-card4 {
+            width: 190px;
+            height: 47px;
+            background-color: rgba(167, 242, 167, 0.481);
+            padding: 2px 20px 10px 20px;
+            border-radius: 30px;
+            border: 2px solid #fff;
+            float: left;
+            margin-left: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .dc-card4 span {
+            font-size: 18px;
+            color: #fff;
+            margin-left: 4px;
+        }
+        
+        .dc-card4 img {
+            margin-top: 7px;
+        }
+        
+        .dc-card1:hover,
+        .dc-card2:hover,
+        .dc-card3:hover,
+        .dc-card4:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        
+        @media (min-width: 300px) {
+            .diff-cardsbox {
+                width: 97%;
+                padding: 0;
+            }
+            .dc-td {
+                width: 20px;
+            }
+            .dc-card1,
+            .dc-card2,
+            .dc-card3,
+            .dc-card4 {
+                margin-left: 20px;
+                padding: 2px 10px 10px 10px;
+            }
+            .dc-card1 {
+                width: 170px;
+            }
+            .dc-card2 {
+                width: 190px;
+            }
+            .dc-card3 {
+                width: 170px;
+            }
+            .dc-card4 {
+                width: 170px;
+            }
+            .diff {
+                height: 980px;
+            }
+        }
+        
+        @media (min-width:880px) {
+            .diff-cardsbox {
+                width: 800px;
+            }
+            .diff {
+                height: 850px;
+            }
+        }
+        
+        .links-box {
+            width: 100%;
+            height: 480px;
+            background-color: rgb(21, 23, 26);
+        }
+        
+        .links-container {
+            width: 85%;
+            height: 480px;
+            margin: auto;
+        }
+        
+        .links-contant {
+            width: 440px;
+            height: 310px;
+            padding: 10px;
+            float: left;
+        }
+        
+        .logo-contant {
+            width: 100%;
+            height: 200px;
+            margin-top: 40px;
+        }
+        
+        .logo-contant p {
+            font-size: 18px;
+            color: white;
+            margin-top: 15px;
+            line-height: 27px;
+        }
+        
+        .social-links {
+            width: 100%;
+            height: 70px;
+            margin-top: 10px;
+        }
+        
+        .img-boxes {
+            width: 45px;
+            height: 45px;
+            background-color: rgb(80, 80, 80);
+            border-radius: 50%;
+            float: left;
+            margin-left: 15px;
+        }
+        
+        .img-boxes img {
+            margin-top: 10px;
+            margin-left: 10px;
+        }
+        
+        @media (max-width: 500px) {
+            .links-container {
+                width: 95%;
+            }
+            .links-contant {
+                width: 100%;
+            }
+        }
+        
+        .nav-links {
+            width: 220px;
+            height: 390px;
+            float: left;
+            padding: 15px;
+        }
+        
+        .nav-heading {
+            color: #fff;
+            padding-top: 30px;
+        }
+        
+        .nav-links ul {
+            list-style: none;
+            line-height: 45px;
+            margin-top: 20px;
+        }
+        
+        .nav-links ul li a {
+            text-decoration: none;
+            color: #f6f6f6;
+            font-size: 19px;
+        }
+        
+        .image-linksbox {
+            width: 380px;
+            height: 480px;
+            float: left;
+            padding: 10px;
+        }
+        
+        @media (min-width:300px) {
+            .links-box {
+                height: 1550px;
+            }
+        }
+        
+        @media (min-width: 463px) {
+            .links-box {
+                height: 1150px;
+            }
+        }
+        
+        @media (min-width: 777px) {
+            .links-box {
+                height: 840px;
+            }
+        }
+        
+        @media (min-width: 1506px) {
+            .links-box {
+                height: 480px;
+            }
+        }
+        
+        .link-imgbox {
+            width: 60px;
+            height: 90px;
+            float: left;
+        }
+        
+        .links-img {
+            width: 40px;
+            height: 40px;
+            background-color: rgb(195, 195, 195);
+            border-radius: 50%;
+        }
+        
+        .links-img img {
+            width: 20px;
+            margin-top: 10px;
+            margin-left: 10px;
+        }
+        
+        .img-contants {
+            width: 300px;
+            height: 90px;
+            float: left;
+        }
+        
+        .nav-heading2 {
+            color: #fff;
+            padding-top: 35px;
+            padding-bottom: 25px;
+        }
+        
+        .p1img {
+            color: #fff;
+            font-size: 18px;
+            padding-bottom: 5px;
+        }
+        
+        .p2img {
+            color: #e8e8e8;
+        }
+        
+        .img-contants2 {
+            width: 300px;
+            height: 90px;
+            float: left;
+        }
+        
+        .link-imgbox2 {
+            width: 60px;
+            height: 90px;
+            float: left;
+        }
+        
+        .footer1 {
+            width: 100%;
+            height: 80px;
+            background-color: rgb(18, 18, 20);
+            padding: 25px 20px;
+        }
+        
+        .footer-pb {
+            color: #e2e2e2;
+            font-size: 18px;
+        }
+        
+        @media (min-width:300px) {
+            .footer1 {
+                height: 150px;
+            }
+        }
+        
+        @media (min-width: 605px) {
+            .footer1 {
+                height: 120px;
+            }
+        }
+        
+        @media (min-width: 1198px) {
+            .footer1 {
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="navbar">
+
+        <nav>
+            <div><img src="Image/logo.png" alt="" width="170px"></div>
+            <table>
+                <tr>
+                    <td></td>
+                </tr>
+            </table>
+            <label for="check"><img src="Image/Bar icon.png" alt="" width="30px"></label>
+            <input type="checkbox" id="check">
+            <ul class="navlist">
+                <li id="li"><a href="">Home</a></li>
+                <li class="drop" id="li"><a href="">Categories</a>
+                    <ul class="droplist">
+                        <li><a href="All-product.html">All Categories</a></li>
+                        <hr>
+                        <li><a href="">All Categories</a></li>
+                        <li><a href="">All Categories</a></li>
+                        <li><a href="">All Categories</a></li>
+                    </ul>
+                </li>
+                <li id="li"><a href="">Product</a></li>
+                <li id="li"><a href="">About Us</a></li>
+                <li id="li"><a href="">Our Certifications</a></li>
+                <li id="li"><a href="">Contact</a></li>
+            </ul>
+        </nav>
+
+    </div>
+
+    <div class="nav-colorhide">
+        <div class="nav-colorbox">
+            <p>100% Pure & Natural Products | <span>Farm Fresh Quality</span></p>
+        </div>
+    </div>
+    <div class="image-bar">
+        <img src="Image/home page.png" alt="" width="100%">
+    </div>
+    <div class="slide-bar">
+        <p class="p1">PRODUCT CATEGORIES</p>
+        <P class="p2">Explore Our Wide Range</P>
+        <div class="group">
+            <div class="group-scroll">
+
+                <div class="card1"><img src="Image/slide card1.jpg" alt="" width="300px" height="240px">
+                    <p class="card1-p">
+                        <a href="">Prayag Vaidik Chakki Sattu</a>
+                    </p>
+                    <p class="card1-p2">
+                        <a href="">1 Product</a>
+                    </p>
+                </div>
+
+
+                <div class="card2"><img src="Image/slide card2.jpg" alt="" width="300px" height="240px">
+                    <p class="card1-p">
+                        <a href="">Cold Press Black Mustard Oil</a>
+                    </p>
+                    <p class="card1-p2">
+                        <a href="">4 Product</a>
+                    </p>
+                </div>
+
+                <div class="card3"><img src="Image/slide card3.jpg" alt="" width="300px" height="240px">
+                    <p class="card1-p">
+                        <a href="">Cold Press Yellow Mustard Oil</a>
+                    </p>
+                    <p class="card1-p2">
+                        <a href="">2 Product</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="feature">
+        <p class="p1">FEATURED PRODUCTS</p>
+        <p class="p2">Prayag Agro's Premium Collection</p>
+
+        <div class="fcard">
+            <div class="fcard1">
+                <img src="Image/Oil1.jpg" alt="" width="300px" height="300px" class="oil1">
+                <p class="fp1">5 Ltr.Cold Press Black Mustard Oil</p>
+                <p class="fp2">(4.7)</p>
+                <p class="fp3">₹1,332.50 <span>₹2,050.00</span></p>
+                <p class="fp4"><span>35.00% OFF</span></p>
+                <button class="btn"><a href="">ADD TO CART</a></button>
+            </div>
+            <div class="fcard1">
+                <img src="Image/Oil2.jpg" alt="" width="300px" height="300px" class="oil1">
+                <p class="fp1">5 Ltr.Cold Press Black Mustard Oil</p>
+                <p class="fp2">(4.7)</p>
+                <p class="fp3">₹1,332.95 <span>₹2,050.00</span></p>
+                <p class="fp4"><span>20.00% OFF</span></p>
+                <button class="btn"><a href="">ADD TO CART</a></button>
+            </div>
+            <div class="fcard1">
+                <img src="Image/Oil3.png" alt="" width="300px" height="300px" class="oil1">
+                <p class="fp1">2 Ltr.Cold Press Black Mustard Oil</p>
+                <p class="fp2">(4.7)</p>
+                <p class="fp3">₹688.00 <span>₹860.00</span></p>
+                <p class="fp4"><span>35.00% OFF</span></p>
+                <button class="btn"><a href="">ADD TO CART</a></button>
+            </div>
+            <div class="fcard1">
+                <img src="Image/Oil4.jpg" alt="" width="300px" height="300px" class="oil1">
+                <p class="fp1">1 Ltr.Cold Press Yellow Mustard Oil</p>
+                <p class="fp2">(4.7)</p>
+                <p class="fp3">₹535.80 <span>₹564.00</span></p>
+                <p class="fp4"><span>35.00% OFF</span></p>
+                <button class="btn"><a href="">ADD TO CART</a></button>
+            </div>
+            <div class="fcard1">
+                <img src="Image/Oil5.jpg" alt="" width="300px" height="300px" class="oil1">
+                <p class="fp1">5 Ltr.Cold Press Yellow Mustard Oil</p>
+                <p class="fp2">(4.7)</p>
+                <p class="fp3">₹2,071.00 <span>₹2,180.00</span></p>
+                <p class="fp4"><span>35.00% OFF</span></p>
+                <button class="btn"><a href="">ADD TO CART</a></button>
+            </div>
+            <div class="fcard1">
+                <img src="Image/Oil6.png" alt="" width="300px" height="300px" class="oil1">
+                <p class="fp1">1 Ltr.Cold Press Black Mustard Oil</p>
+                <p class="fp2">(4.7)</p>
+                <p class="fp3">₹456.00 <span>₹480.00</span></p>
+                <p class="fp4"><span>35.00% OFF</span></p>
+                <button class="btn"><a href="">ADD TO CART</a></button>
+            </div>
+            <div class="fcard1">
+                <img src="Image/Oil3.png" alt="" width="300px" height="300px" class="oil1">
+                <p class="fp1">5 Ltr.Cold Press Black Mustard Oil</p>
+                <p class="fp2">(4.7)</p>
+                <p class="fp3">₹1,332.50 <span>₹2,050.00</span></p>
+                <p class="fp4"><span>35.00% OFF</span></p>
+                <button class="btn"><a href="">ADD TO CART</a></button>
+            </div>
+            <div class="fcard1">
+                <img src="Image/Oil1.jpg" alt="" width="300px" height="300px" class="oil1">
+                <p class="fp1">5 Ltr.Cold Press Black Mustard Oil</p>
+                <p class="fp2">(4.7)</p>
+                <p class="fp3">₹1,332.50 <span>₹2,050.00</span></p>
+                <p class="fp4"><span>35.00% OFF</span></p>
+                <button class="btn"><a href="">ADD TO CART</a></button>
+            </div>
+        </div>
+    </div>
+    <div class="btn-box">
+        <div class="view-button"><button class="btn2"><a href="">VIEW ALL PRODUCTS</a></button></div>
+    </div>
+    <div class="line"></div>
+
+    <div class="premium">
+        <p class="p1">PREMIUM PRODUCTS</p>
+        <p class="p2">Cold Press Mustard Oil Collection</p>
+        <div class="pcard1">
+            <img src="Image/Oil4.jpg" alt="" width="300px" height="300px" class="poil1">
+            <p class="pp1">1 Ltr.Cold Press Yellow Mustard Oil</p>
+            <p class="pp2">(4.7)</p>
+            <p class="pp3">₹535.80 <span>₹564.00</span></p>
+            <p class="pp4"><span>35.00% OFF</span></p>
+            <button class="pbtn"><a href="">ADD TO CART</a></button>
+        </div>
+
+        <div class="pcard1">
+            <img src="Image/Oil4.jpg" alt="" width="300px" height="300px" class="poil1">
+            <p class="pp1">1 Ltr.Cold Press Yellow Mustard Oil</p>
+            <p class="pp2">(4.7)</p>
+            <p class="pp3">₹535.80 <span>₹564.00</span></p>
+            <p class="pp4"><span>35.00% OFF</span></p>
+            <button class="pbtn"><a href="">ADD TO CART</a></button>
+        </div>
+        <div class="pcard1">
+            <img src="Image/Oil4.jpg" alt="" width="300px" height="300px" class="poil1">
+            <p class="pp1">1 Ltr.Cold Press Yellow Mustard Oil</p>
+            <p class="pp2">(4.7)</p>
+            <p class="pp3">₹535.80 <span>₹564.00</span></p>
+            <p class="pp4"><span>35.00% OFF</span></p>
+            <button class="pbtn"><a href="">ADD TO CART</a></button>
+        </div>
+    </div>
+    <div class="btn-box">
+        <div class="view-button"><button class="btn2"><a href="">VIEW ALL PRODUCTS</a></button></div>
+    </div>
+
+    <div class="line"></div>
+
+    <div class="test">
+        <p class="p1">TESTIMONAALS</p>
+        <p class="p2">What Our Customers Say</p>
+        <div class="card-container">
+
+            <div class="tcard1">
+                <p class="tp1">"The agricultural equipment from Prayag Agro has significantly improved our farm's productivity. Their products are durable and efficient."</p>
+                <div class="timage"><img src="Image/testimonial1.jpg" alt=""></div>
+                <div class="img-contant">
+                    <div class="img-name">Angel</div>
+                    <div class="img-name2">Organic Farmer</div>
+                </div>
+            </div>
+
+            <div class="tcard1">
+                <p class="tp1">"Excellent customer service and high-quality products. Their irrigation systems have made a huge difference in our water consumption."</p>
+                <div class="timage"><img src="Image/testimonial2.jpg" alt=""></div>
+                <div class="img-contant">
+                    <div class="img-contant">
+                        <div class="img-name">Suresh Kumar</div>
+                        <div class="img-name2">Agricultural Consultant</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tcard1">
+                <p class="tp1">"The after-sales service is exceptional. Whenever I need assistance, their team is always ready to help promptly."<br><br></p>
+                <div class="timage"><img src="Image/testimonial3.jpg" alt=""></div>
+                <div class="img-contant">
+                    <div class="img-contant">
+                        <div class="img-name">Priya Singh</div>
+                        <div class="img-name2">Crop Farmer</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="sale">
+        <div class="sale-box">
+            <p class="sp1">Flash Sale - Premium Mustard Oil</p>
+            <p class="sp2">Limited time offer on cold-pressed oils</p>
+            <div class="scard-box">
+                <div class="scard">
+                    <div class="simage-box">
+                        <p class="imgp">35% OFF</p>
+                    </div>
+                    <p class="scp1">5 Ltr. Cold press Bl...</p>
+                    <p class="scp2">Liter</p>
+                    <p class="scp3"><span>₹2,050</span> ₹1,350</p>
+                </div>
+                <div class="scard">
+                    <div class="simage-box2">
+                        <p class="imgp">20% OFF</p>
+                    </div>
+                    <p class="scp1">2 Ltr. Cold Pressed B...</p>
+                    <p class="scp2">Liter</p>
+                    <p class="scp3"><span>₹860</span> ₹688</p>
+                </div>
+                <div class="scard">
+                    <div class="simage-box3">
+                        <p class="imgp">5% OFF</p>
+                    </div>
+                    <p class="scp1">1 Ltr. Cold Press Ye...</p>
+                    <p class="scp2">Liter</p>
+                    <p class="scp3"><span>₹564</span> ₹536</p>
+                </div>
+                <div class="scard">
+                    <div class="simage-box4">
+                        <p class="imgp">5% OFF</p>
+                    </div>
+                    <p class="scp1">1 Ltr. Cold Press Bl...</p>
+                    <p class="scp2">Liter</p>
+                    <p class="scp3"><span>₹480</span> ₹456</p>
+                </div>
+            </div>
+
+            <div class="timer-box">
+                <p class="tbp">Sale Ends in:</p>
+                <div class="timer">
+                    <div id="days" class="same-t">00</div>
+                    <div id="hours" class="same-t">00</div>
+                    <div id="min" class="same-t">00</div>
+                    <div id="sec" class="same-t">00</div>
+                </div>
+            </div>
+
+            <div class="stock">
+                <p class="stp">Only 25% Stock Left!</p>
+            </div>
+            <a href="">Shop Now</a>
+            <p class="bought">127+ bought today</p>
+        </div>
+        <div class="bottom-head">
+            <p class="bhp1">Money Back Guarantee <span class="span1">Free Shipping ₹999+</span> 4.8/5 Rating</p>
+        </div>
+    </div>
+
+    <div class="process">
+        <p class="prp1">OUR PRODUCTION PROCESS</p>
+        <p class="prp2">From Seed to Pure Oil</p>
+        <p class="prp3">Discover how we transform premium mustard seeds into pure, nutritious oil using traditional methods that have been perfected over generations.</p>
+        <table>
+            <tr>
+                <td class="sametd">
+                    <div class="srnum1">1</div>
+                </td>
+                <td rowspan="6" class="sametd">
+                    <div class="pline"></div>
+                </td>
+                <td class="contant-td">
+                    <div class="pcontant">
+                        <p class="pcp1">Premium Seed Selection</p>
+                        <p class="pcp2">Quality Starts Here</p>
+                        <p class="pcp3">We handpick the finest mustard seeds from trusted farmers across India. Each batch undergoes rigorous quality checks to ensure optimal oil content and purity for the best extraction results.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="sametd">
+                    <div class="srnum1">2</div>
+                </td>
+
+                <td class="contant-td">
+                    <div class="pcontant">
+                        <p class="pcp1">Thorough Cleaning & Preparation</p>
+                        <p class="pcp2">Purity First</p>
+                        <p class="pcp3">Seeds are meticulously cleaned using advanced sorting technology to remove impurities, damaged seeds, and foreign materials. Our multi-stage cleaning ensures only the purest seeds proceed to extraction.</p>
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="sametd">
+                    <div class="srnum1">3</div>
+                </td>
+
+                <td class="contant-td">
+                    <div class="pcontant">
+                        <p class="pcp1">Traditional Cold Pressing</p>
+                        <p class="pcp2">Kachi Ghani Method</p>
+                        <p class="pcp3">Using the ancient Kachi Ghani cold pressing method, we extract oil at controlled low temperatures. This time-honored technique preserves natural nutrients, antioxidants, and the authentic flavor profile.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="sametd">
+                    <div class="srnum1">4</div>
+                </td>
+
+                <td class="contant-td">
+                    <div class="pcontant">
+                        <p class="pcp1">Natural Filtration</p>
+                        <p class="pcp2">Chemical-Free Process</p>
+                        <p class="pcp3">Our natural filtration process removes sediments while retaining all beneficial compounds. No chemical processing or artificial additives are used, maintaining the oil's natural properties and health benefits.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="sametd">
+                    <div class="srnum1">5</div>
+                </td>
+
+                <td class="contant-td">
+                    <div class="pcontant">
+                        <p class="pcp1">Rigorous Quality Testing</p>
+                        <p class="pcp2">Laboratory Certified</p>
+                        <p class="pcp3">Comprehensive laboratory testing for purity, nutritional content, and safety standards. Our dedicated quality assurance team ensures each bottle meets strict industry standards and our own high-quality benchmarks.</p>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td class="sametd">
+                    <div class="srnum1">6</div>
+                </td>
+
+                <td class="contant-td">
+                    <div class="pcontant">
+                        <p class="pcp1">Safe Packaging & Storage</p>
+                        <p class="pcp2">Freshness Preserved</p>
+                        <p class="pcp3">Food-grade containers protect against light and air exposure, preserving freshness and nutritional value. Each bottle is carefully sealed with complete batch traceability for quality assurance.</p>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="boxes-cont">
+        <div class="boxes">
+            <div class="b-box1">
+                <table>
+                    <tr>
+                        <td class="td1"><img src="Image/natural.png" alt="" class="same-img"></td>
+                        <td class="td2"><span class="same-span">100% Natural</span></td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="b-box2">
+                <table>
+                    <tr>
+                        <td class="td1"><img src="Image/method.png" alt="" class="same-img"></td>
+                        <td class="td2"><span class="same-span">Traditional Method</span></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="b-box3">
+                <table>
+                    <tr>
+                        <td class="td1"><img src="Image/cold.png" alt="" class="same-img"></td>
+                        <td class="td2"><span class="same-span">Cold Pressed</span></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="b-box4">
+                <table>
+                    <tr>
+                        <td class="td1"><img src="Image/lab.png" alt="" class="same-img"></td>
+                        <td class="td2"><span class="same-span">Lab Tested</span></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="b-box5">
+                <table>
+                    <tr>
+                        <td class="td1"><img src="Image/free.png" alt="" class="same-img"></td>
+                        <td class="td2"><span class="same-span">Chemical Free</span></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="b-box6">
+                <table>
+                    <tr>
+                        <td class="td1"><img src="Image/king.png" alt="" class="same-img"></td>
+                        <td class="td2"><span class="same-span">Premium Quality</span></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="deatils-box">
+        <div class="happy">
+            <img src="Image/Customers.png" alt="">
+            <p class="hp1">5000+</p>
+            <p class="hp2">Happy Customers</p>
+        </div>
+        <div class="happy">
+            <img src="Image/Product.png" alt="">
+            <p class="hp1">1000+</p>
+            <p class="hp2">Products</p>
+        </div>
+        <div class="happy">
+            <img src="Image/Experiance.png" alt="">
+            <p class="hp1">15+</p>
+            <p class="hp2">Years of Experience</p>
+        </div>
+        <div class="happy">
+            <img src="Image/Location.png" alt="">
+            <p class="hp1">20+</p>
+            <p class="hp2">States Served</p>
+        </div>
+    </div>
+
+    <div class="shipping-box">
+        <div class="shipping">
+            <div class="shcard"><img src="Image/Shipping.png" alt=""></div>
+            <p class="shp1">Free Shipping</p>
+            <p class="shp2">On all orders over ₹2000</p>
+        </div>
+        <div class="shipping">
+            <div class="shcard2"><img src="Image/Return.png" alt=""></div>
+            <img src="" alt="">
+            <p class="shp1">Easy Returns</p>
+            <p class="shp2">30-day return policy</p>
+        </div>
+        <div class="shipping">
+            <div class="shcard3"><img src="Image/Payment.png" alt=""></div>
+            <p class="shp1">Secure Payment</p>
+            <p class="shp2">100% secure checkout</p>
+        </div>
+        <div class="shipping">
+            <div class="shcard4"><img src="Image/Support.png" alt=""></div>
+            <p class="shp1">24/7 Support</p>
+            <p class="shp2">Dedicated customer service</p>
+        </div>
+    </div>
+
+
+    <div class="diff">
+        <div class="circle"><img src="Image/Kettle.png" alt=""></div>
+        <h1>Experience the Prayag Difference</h1>
+        <div class="card-container">
+            <div class="diff-card"><img src="Image/Tempareture.png" alt=""></div>
+            <div class="diff-card"><img src="Image/No.png" alt=""></div>
+            <div class="diff-card"><img src="Image/Leaf.png" alt=""></div>
+        </div>
+        <div class="card-container">
+            <p class="cp1">No Heat</p>
+            <p class="cp2">No Chemicals</p>
+            <p>Pure Goodness</p>
+        </div>
+        <div class="diff-prgh">
+            <p class="prgh-p">Our cold-pressed mustard oil is extracted using traditional methods that preserve all natural nutrients and flavors. Just pure goodness straight from nature's bounty.</p>
+        </div>
+        <div class="diff-btnbox">
+            <div class="d-btn-box">
+                <a href="">
+                    <div class="db-box">
+                        <table>
+                            <tr>
+                                <td class="btn-td1"><img src="Image/cart.png" alt="" width="35px"></td>
+                                <td class="btn-td0">
+                                    <p>SHOP NOW</p>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="diff-cardsbox">
+            <div class="dc-card1">
+                <table>
+                    <tr>
+                        <td class="dc-td"><img src="Image/star.png" alt="" width="25px"></td>
+                        <td class="dc-td1"><span>100% Natural</span></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="dc-card2">
+                <table>
+                    <tr>
+                        <td class="dc-td"><img src="Image/ribon.png" alt="" width="25px"></td>
+                        <td class="dc-td1"><span>Premium Quality</span></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="dc-card3">
+                <table>
+                    <tr>
+                        <td class="dc-td"><img src="Image/y truck.png" alt="" width="25px"></td>
+                        <td class="dc-td1"><span>Fast Delivery</span></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="dc-card4">
+                <table>
+                    <tr>
+                        <td class="dc-td"><img src="Image/ypremium.png" alt="" width="25px"></td>
+                        <td class="dc-td1"><span>Trusted Brand</span></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="links-box">
+        <div class="links-container">
+            <div class="links-contant">
+                <div class="logo-contant">
+                    <img src="Image/logo.png" alt="" width="170px">
+                    <p>Prayag Agro Industries - Quality agricultural products and solutions for modern farming needs. Cultivating excellence since inception.</p>
+                </div>
+                <div class="social-links">
+                    <a href="">
+                        <div class="img-boxes"><img src="Image/facebook.png" alt="" width="25px"></div>
+                    </a>
+                    <a href="">
+                        <div class="img-boxes"><img src="Image/instagram.png" alt="" width="25px"></div>
+                    </a>
+                    <a href="">
+                        <div class="img-boxes"><img src="Image/twitter.png" alt="" width="25px"></div>
+                    </a>
+                    <a href="">
+                        <div class="img-boxes"><img src="Image/linkdin.png" alt="" width="25px"></div>
+                    </a>
+                    <a href="">
+                        <div class="img-boxes"><img src="Image/youtube.png" alt="" width="25px"></div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="nav-links">
+                <h2 class="nav-heading">Quick Links</h2>
+                <ul>
+                    <li>
+                        <a href="">Home</a>
+                    </li>
+                    <li>
+                        <a href="">Products</a>
+                    </li>
+                    <li>
+                        <a href="">About Us</a>
+                    </li>
+                    <li>
+                        <a href="">Contact</a>
+                    </li>
+                    <li>
+                        <a href="">Blog</a>
+                    </li>
+                    <li>
+                        <a href="">FAQ</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-links">
+                <h2 class="nav-heading">Categories</h2>
+                <ul>
+                    <li>
+                        <a href="">Mustard Oil</a>
+                    </li>
+                    <li>
+                        <a href="">Spices</a>
+                    </li>
+                    <li>
+                        <a href="">Rice</a>
+                    </li>
+                    <li>
+                        <a href="">Ghee</a>
+                    </li>
+                    <li>
+                        <a href="">Honey</a>
+                    </li>
+                    <li>
+                        <a href="">View All Categories</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="image-linksbox">
+                <h2 class="nav-heading2">Contact Info</h2>
+                <div class="link-imgbox">
+                    <div class="links-img"><img src="Image/glocation.png" alt=""></div>
+                </div>
+                <div class="img-contants">
+                    <p class="p1img">Prayag Agro Industries</p>
+                    <p class="p2img">Nokha to Rampur, Chhabilapur More, Rohtas, 802215, Bihar</p>
+                </div>
+
+                <div class="link-imgbox2">
+                    <div class="links-img"><img src="Image/cell.png" alt=""></div>
+                </div>
+                <div class="img-contants2">
+                    <p class="p1img">+91 92343 17160</p>
+                    <p class="p2img">Mon-Sat 9:00 AM - 6:00 PM</p>
+                </div>
+
+                <div class="link-imgbox2">
+                    <div class="links-img"><img src="Image/email.png" alt=""></div>
+                </div>
+                <div class="img-contants2">
+                    <p class="p1img">info@prayagagro.com</p>
+                    <p class="p2img">24/7 Online Support</p>
+                </div>
+
+                <div class="link-imgbox2">
+                    <div class="links-img"><img src="Image/web.png" alt=""></div>
+                </div>
+                <div class="img-contants2">
+                    <p class="p1img">www.prayagcoldpress.com</p>
+                    <p class="p2img">Visit our website</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer1">
+        <p class="footer-pb">© 2025 Prayag Agro Industries. All rights reserved. | Designed with ❤️ for Prayag Agro</p>
+    </div>
+</body>
+
+</html>
